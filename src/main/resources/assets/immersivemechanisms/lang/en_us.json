@@ -1,0 +1,13 @@
+{
+  "itemGroup.immersivemechanisms": "Immersive Mechanisms",
+  "block.immersivemechanisms.example_block": "Example Block",
+  "item.immersivemechanisms.example_item": "Example Item",
+
+  "immersivemechanisms.configuration.title": "Immersive Mechanisms Configs",
+  "immersivemechanisms.configuration.section.immersivemechanisms.common.toml": "Immersive Mechanisms Configs",
+  "immersivemechanisms.configuration.section.immersivemechanisms.common.toml.title": "Immersive Mechanisms Configs",
+  "immersivemechanisms.configuration.items": "Item List",
+  "immersivemechanisms.configuration.logDirtBlock": "Log Dirt Block",
+  "immersivemechanisms.configuration.magicNumberIntroduction": "Magic Number Text",
+  "immersivemechanisms.configuration.magicNumber": "Magic Number"
+}
