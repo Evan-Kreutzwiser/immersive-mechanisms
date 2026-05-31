@@ -27,7 +27,32 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    maven {
+        name = "CurseMaven"
+        url = "https://cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven { url = "https://maven.ryanhcode.dev/releases" }
+        }
+        filter {
+            includeGroup("dev.ryanhcode.sable-companion")
+        }
+    }
 }
 
 base {
@@ -139,6 +164,21 @@ dependencies {
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
+
+    implementation "curse.maven:immersivemc-607017:6557058"
+    implementation "curse.maven:mc-vr-api-591092:6061321"
+
+    runtimeOnly "curse.maven:vivecraft-667903:8161574"
+
+    implementation "maven.modrinth:create:${create_version}"
+    implementation "maven.modrinth:create-aeronautics:${aeronautics_version}"
+    runtimeOnly "maven.modrinth:sable:${sable_version}"
+
+    jarJar(api("dev.ryanhcode.sable-companion:sable-companion-common-${minecraft_version}:${project.sable_companion_version}")) {
+        version {
+            prefer(project.sable_companion_version)
+        }
+    }
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

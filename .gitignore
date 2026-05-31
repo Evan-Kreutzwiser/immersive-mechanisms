@@ -1,3 +1,6 @@
+### Custom ###
+.env
+
 ### Gradle ###
 .gradle
 build/
