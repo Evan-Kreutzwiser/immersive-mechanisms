@@ -165,12 +165,13 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 
-    implementation "curse.maven:immersivemc-607017:6557058"
+    implementation "maven.modrinth:immersivemc:cvMMzNNm"
     implementation "curse.maven:mc-vr-api-591092:6061321"
 
-    runtimeOnly "curse.maven:vivecraft-667903:8161574"
+    implementation "curse.maven:vivecraft-667903:8161574"
 
     implementation "maven.modrinth:create:${create_version}"
+    implementation "maven.modrinth:create-connected:${create_connected_version}"
     implementation "maven.modrinth:create-aeronautics:${aeronautics_version}"
     runtimeOnly "maven.modrinth:sable:${sable_version}"
 

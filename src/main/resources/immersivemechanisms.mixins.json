@@ -3,6 +3,13 @@
   "package": "io.github.evan_kreutzwiser.immersivemechanisms.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [],
+  "mixins": [
+  ],
+  "client": [
+    "immersivemc.ButtonPushTrackerMixin",
+    "immersivemc.OBBImplClientMixin",
+    "immersivemc.UtilClientMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },
