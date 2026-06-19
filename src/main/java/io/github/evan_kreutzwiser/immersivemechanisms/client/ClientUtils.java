@@ -16,11 +16,14 @@ public class ClientUtils {
     /// Conditionally transform the query position into the same coordinate space as the target bounding box
     /// This variant utilizing partial ticks, making it well suited for rendering or interactivity tasks
     public static Vec3 transformToTargetSpace(BoundingBox target, Vec3 pos) {
-        ClientSubLevelAccess sublevel = SableCompanion.INSTANCE.getContainingClient(((WrappedBoundingBox) target).getRawCenter());
+        return transformToTargetSpace(((WrappedBoundingBox) target).getRawCenter(), pos);
+    }
+
+    public static Vec3 transformToTargetSpace(Vec3 target, Vec3 pos) {
+        ClientSubLevelAccess sublevel = SableCompanion.INSTANCE.getContainingClient(target);
         if (sublevel != null) {
             return sublevel.renderPose(partialTick()).transformPositionInverse(pos);
         }
         return pos;
     }
-
 }

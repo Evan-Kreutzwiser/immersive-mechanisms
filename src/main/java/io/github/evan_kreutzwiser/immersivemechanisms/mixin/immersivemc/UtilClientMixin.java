@@ -5,11 +5,14 @@ import com.hammy275.immersivemc.common.util.Util;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.ryanhcode.sable.companion.SableCompanion;
-import io.github.evan_kreutzwiser.immersivemechanisms.Utils;
-import net.minecraft.client.Minecraft;
+import io.github.evan_kreutzwiser.immersivemechanisms.client.ClientUtils;
+import io.github.evan_kreutzwiser.immersivemechanisms.client.RenderHelpers;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+
+import java.util.Optional;
 
 @Mixin(Util.class)
 public class UtilClientMixin {
@@ -21,12 +24,37 @@ public class UtilClientMixin {
                     target = "Lcom/hammy275/immersivemc/api/common/hitbox/BoundingBox;contains(Lcom/hammy275/immersivemc/api/common/hitbox/BoundingBox;Lnet/minecraft/world/phys/Vec3;)Z"
             )
     )
-    private static boolean immersivemechanisms$rayTraceClosest(BoundingBox target, Vec3 pos, Operation<Boolean> original) {
-        // Only handles the case where the start of the raycast is inside the target bounding box
-        // TODO: Needs separate hooks for the bounding box casting functions for other situations
-        Vec3 adjustedPos = Utils.transformToTargetSpace(target, pos, Minecraft.getInstance().level);
-        return original.call(target, adjustedPos);
+    private static boolean immersivemechanisms$rayTraceDetectIntersection(BoundingBox box, Vec3 pos, Operation<Boolean> original) {
+        // Case where the start of the raycast is inside the target bounding box
+        Vec3 adjustedPos = ClientUtils.transformToTargetSpace(box, pos);
+        return original.call(box, adjustedPos);
     }
+
+    @WrapOperation(
+            method = "rayTraceClosest(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Ljava/lang/Iterable;)Ljava/util/Optional;",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/phys/AABB;clip(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)Ljava/util/Optional;"
+            )
+    )
+    private static Optional<Vec3> immersivemechanisms$rayTraceAABB(AABB instance, Vec3 from, Vec3 _to, Operation<Optional<Vec3>> original) {
+        // TODO: When the player is tracking a sublevel, the raycast seems to be offset based on sublevel motion?
+        return original.call(instance, ClientUtils.transformToTargetSpace((BoundingBox) instance, from), ClientUtils.transformToTargetSpace((BoundingBox) instance, _to));
+    }
+
+    @WrapOperation(
+            method = "rayTraceClosest(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Ljava/lang/Iterable;)Ljava/util/Optional;",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/phys/Vec3;distanceToSqr(Lnet/minecraft/world/phys/Vec3;)D"
+            )
+    )
+    private static double immersivemechanisms$rayTracePlayerDistance(Vec3 instance, Vec3 vec, Operation<Double> original) {
+        // `instance` is a position on a face of a hitbox which may be inside a sublevel
+        return original.call(instance, ClientUtils.transformToTargetSpace(instance, vec));
+    }
+
+
 
     @WrapOperation(
             method = "getFirstIntersect(Lnet/minecraft/world/phys/Vec3;Ljava/lang/Iterable;)Ljava/util/Optional;",
@@ -35,9 +63,9 @@ public class UtilClientMixin {
                     target = "Lcom/hammy275/immersivemc/api/common/hitbox/BoundingBox;contains(Lcom/hammy275/immersivemc/api/common/hitbox/BoundingBox;Lnet/minecraft/world/phys/Vec3;)Z"
             )
     )
-    private static boolean immersivemechanisms$getFirstIntersect(BoundingBox target, Vec3 pos, Operation<Boolean> original) {
-        Vec3 adjustedPos = Utils.transformToTargetSpace(target, pos, Minecraft.getInstance().level);
-        return original.call(target, adjustedPos);
+    private static boolean immersivemechanisms$getFirstIntersect(BoundingBox box, Vec3 pos, Operation<Boolean> original) {
+        Vec3 adjustedPos = ClientUtils.transformToTargetSpace(box, pos);
+        return original.call(box, adjustedPos);
     }
 
     @WrapOperation(
@@ -48,7 +76,7 @@ public class UtilClientMixin {
             )
     )
     private static boolean immersivemechanisms$getClosestIntersect(BoundingBox target, Vec3 pos, Operation<Boolean> original) {
-        Vec3 adjustedPos = Utils.transformToTargetSpace(target, pos, Minecraft.getInstance().level);
+        Vec3 adjustedPos = ClientUtils.transformToTargetSpace(target, pos);
         return original.call(target, adjustedPos);
     }
 }
