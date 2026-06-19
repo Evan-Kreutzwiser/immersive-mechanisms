@@ -4,9 +4,8 @@ import com.hammy275.immersivemc.api.common.hitbox.BoundingBox;
 import com.hammy275.immersivemc.common.util.Util;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import dev.ryanhcode.sable.companion.SableCompanion;
+import io.github.evan_kreutzwiser.immersivemechanisms.WrappedBoundingBox;
 import io.github.evan_kreutzwiser.immersivemechanisms.client.ClientUtils;
-import io.github.evan_kreutzwiser.immersivemechanisms.client.RenderHelpers;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -75,8 +74,21 @@ public class UtilClientMixin {
                     target = "Lcom/hammy275/immersivemc/api/common/hitbox/BoundingBox;contains(Lcom/hammy275/immersivemc/api/common/hitbox/BoundingBox;Lnet/minecraft/world/phys/Vec3;)Z"
             )
     )
-    private static boolean immersivemechanisms$getClosestIntersect(BoundingBox target, Vec3 pos, Operation<Boolean> original) {
-        Vec3 adjustedPos = ClientUtils.transformToTargetSpace(target, pos);
-        return original.call(target, adjustedPos);
+    private static boolean immersivemechanisms$getClosestIntersectDetection(BoundingBox box, Vec3 pos, Operation<Boolean> original) {
+        Vec3 adjustedPos = ClientUtils.transformToTargetSpace(box, pos);
+        return original.call(box, adjustedPos);
     }
+
+
+    @WrapOperation(
+            method = "getClosestIntersect",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lcom/hammy275/immersivemc/api/common/hitbox/BoundingBox;getCenter(Lcom/hammy275/immersivemc/api/common/hitbox/BoundingBox;)Lnet/minecraft/world/phys/Vec3;"
+            )
+    )
+    private static Vec3 immersivemechanisms$rayTracePlayerDistanceDistance(BoundingBox box, Operation<Vec3> original) {
+        return ((WrappedBoundingBox) box).getRenderCenter();
+    }
+
 }
