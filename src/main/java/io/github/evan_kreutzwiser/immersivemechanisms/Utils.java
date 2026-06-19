@@ -35,7 +35,7 @@ public class Utils {
     /// Conditionally transform the query position into the same coordinate space as the target bounding box
     /// (potentially a sable sublevel)
     public static Vec3 transformToTargetSpace(BoundingBox target, Vec3 pos, Level level) {
-        SubLevelAccess sublevel = SableCompanion.INSTANCE.getContaining(level, BoundingBox.getCenter(target));
+        SubLevelAccess sublevel = SableCompanion.INSTANCE.getContaining(level, ((WrappedBoundingBox) target).getRawCenter());
         if (sublevel != null) {
             return sublevel.logicalPose().transformPositionInverse(pos);
         }

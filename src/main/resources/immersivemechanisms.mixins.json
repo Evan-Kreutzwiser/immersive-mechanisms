@@ -2,11 +2,13 @@
   "required": true,
   "package": "io.github.evan_kreutzwiser.immersivemechanisms.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
   "mixins": [
+    "immersivemc.BoundingBoxMixin"
   ],
   "client": [
     "immersivemc.ButtonPushTrackerMixin",
+    "immersivemc.ClientRenderSubscriberMixin",
+    "immersivemc.ImmersiveRenderHelpersImplMixin",
     "immersivemc.OBBImplClientMixin",
     "immersivemc.UtilClientMixin"
   ],
