@@ -6,6 +6,7 @@ import dev.ryanhcode.sable.companion.SableCompanion;
 import dev.ryanhcode.sable.companion.SubLevelAccess;
 import dev.ryanhcode.sable.companion.math.BoundingBox3d;
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -48,5 +49,9 @@ public class Utils {
 
     public static Iterable<? extends SubLevelAccess> getSurroundingSublevels(Vec3 pos, double range) {
         return SableCompanion.INSTANCE.getAllIntersecting(Minecraft.getInstance().level, new BoundingBox3d(AABB.ofSize(pos, range, range, range)));
+    }
+
+    public static ResourceLocation modLocation(String path) {
+        return ResourceLocation.fromNamespaceAndPath(ImmersiveMechanisms.MODID, path);
     }
 }

@@ -1,5 +1,8 @@
 package io.github.evan_kreutzwiser.immersivemechanisms;
 
+import com.hammy275.immersivemc.api.common.ImmersiveMCRegistration;
+import io.github.evan_kreutzwiser.immersivemechanisms.immersive_handler.ImmersiveHandlers;
+import io.github.evan_kreutzwiser.immersivemechanisms.network.Network;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
@@ -23,6 +26,7 @@ public class ImmersiveMechanisms {
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public ImmersiveMechanisms(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(Network::registerPackets);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ImmersiveMechanisms) to respond directly to events.

@@ -3,6 +3,7 @@
   "package": "io.github.evan_kreutzwiser.immersivemechanisms.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BlockBehaviorInvoker",
     "immersivemc.BoundingBoxMixin",
     "immersivemc.ImmersiveLogicHelpersImplMixin"
   ],
