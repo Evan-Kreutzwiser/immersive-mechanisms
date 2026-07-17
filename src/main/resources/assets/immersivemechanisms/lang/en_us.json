@@ -3,5 +3,7 @@
   "immersivemechanisms.configuration.section.immersivemechanisms.common.toml": "Immersive Mechanisms Configs",
   "immersivemechanisms.configuration.section.immersivemechanisms.common.toml.title": "Immersive Mechanisms Configs",
 
-  "immersivemechanisms.configuration.hand_crank_enabled": "Hand Crank & Valve Immersive [VR Only]"
+  "immersivemechanisms.configuration.hand_crank_enabled": "Hand Crank & Valve",
+  "immersivemechanisms.configuration.saw_enabled": "Mechanical Saw",
+  "immersivemechanisms.configuration.fuel_blaze_burner_enabled": "Blaze Burner Fueling"
 }
