@@ -19,6 +19,7 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod(ImmersiveMechanisms.MODID)
 public class ImmersiveMechanisms {
     public static final String MODID = "immersivemechanisms";
+    public static final String IMMERSIVE_MC_API_VERSION = "4.0";
 
     public static final Logger LOGGER = LogUtils.getLogger();
 
@@ -37,6 +38,7 @@ public class ImmersiveMechanisms {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        ImmersiveMCRegistration.instance().addImmersiveHandlerRegistrationHandler(ImmersiveHandlers::registerHandlers);
     }
 
     @SubscribeEvent

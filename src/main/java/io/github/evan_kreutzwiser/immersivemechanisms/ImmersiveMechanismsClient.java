@@ -25,9 +25,7 @@ public class ImmersiveMechanismsClient {
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
-        // Some client setup code
-        ImmersiveMechanisms.LOGGER.info("HELLO FROM CLIENT SETUP");
-        ImmersiveMechanisms.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+        ImmersiveMCClientRegistration.instance().addImmersiveRegistrationHandler(Immersives::registerImmersives);
     }
 
     @SubscribeEvent

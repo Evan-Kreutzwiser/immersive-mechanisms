@@ -1,5 +1,7 @@
 {
   "immersivemechanisms.configuration.title": "Immersive Mechanisms Configs",
   "immersivemechanisms.configuration.section.immersivemechanisms.common.toml": "Immersive Mechanisms Configs",
-  "immersivemechanisms.configuration.section.immersivemechanisms.common.toml.title": "Immersive Mechanisms Configs"
+  "immersivemechanisms.configuration.section.immersivemechanisms.common.toml.title": "Immersive Mechanisms Configs",
+
+  "immersivemechanisms.configuration.hand_crank_enabled": "Hand Crank & Valve Immersive [VR Only]"
 }
