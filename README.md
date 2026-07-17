@@ -1,25 +1,29 @@
+# Immersive Mechanisms
 
-Installation information
-=======
+Immersive Mechanisms is a minecraft mod for 1.21.1 extending [ImmersiveMC](https://github.com/hammy275/immersive-mc),
+adding in-world  interactions to blocks from [Create](https://github.com/Creators-of-Create/Create)
+and implementing compatability with [Sable](https://github.com/ryanhcode/sable) sublevels. 
+This also includes VR-specific functionality!
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+## Notice
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+This project is currently in very early stages of development. Many planned features 
+are not yet implemented.
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+## Features
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+All Immersive Mechanisms features are compatible with sable sublevels, meaning you can 
+interact with blocks seamlessly on Create: Aeronautics ships! This mod also adds sable 
+compatability to many base ImmersiveMC features as well.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+Immersive Mechanisms:
+- Spin hand cranks and valve handles with your hands
+- Place items onto mechanical saws
+  - Filter slot can be set as well, by tapping the usual slot/outline with your hand
+- Hand-feed blaze burners, or give them goggles
+
+ImmersiveMC sable compatability:
+- Opening doors, trapdoors, & fence gates with hand gestures on sublevels
+- Use buttons and levers by physically hitting/flicking them
+- "Grey box" item slot interactions are functional and render correctly on sublevels
+    - Includes crafting tables, furnaces, brewing stands, etc.
